@@ -1,0 +1,42 @@
+@model IEnumerable<BeFit.Models.ExerciseEntries>
+
+@{
+    ViewData["Title"] = "Wykonane ćwiczenia";
+}
+
+<h1>Wykonane ćwiczenia</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Dodaj nowe ćwiczenie</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Sesja</th>
+            <th>Ćwiczenie</th>
+            <th>Obciążenie (kg)</th>
+            <th>Serie</th>
+            <th>Powtórzenia</th>
+            <th>Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TrainingSession.StartDateTime.ToString("g")</td>
+                <td>@item.ExerciseType.Name</td>
+                <td>@item.Weight</td>
+                <td>@item.Sets</td>
+                <td>@item.Reps</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Szczegóły</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Usuń</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
